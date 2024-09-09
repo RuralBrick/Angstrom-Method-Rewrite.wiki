@@ -1,9 +1,5 @@
-[[Home]]
-
-[[Basic Usage]]
-
-[[Advanced Usage]]
-
-[[NTRG Guide]]
-
-[[Contact]]
+- [[Home]]
+- [[Basic Usage]]
+- [[Advanced Usage]]
+- [[NTRG Guide]]
+- [[Contact]]
