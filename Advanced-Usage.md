@@ -1,4 +1,5 @@
 <!-- TODO
+* logging/verbosity
 * Deriving EquationPackage
 * Maybe explain Fitter too
 * Explain how modules split up and parts of pipeline

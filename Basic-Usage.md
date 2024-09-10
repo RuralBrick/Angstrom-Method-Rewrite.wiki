@@ -37,8 +37,8 @@ format below) or the path to a JSON file with the same information into
 located in folder `C:\Users\Name\Documents`, you would pass
 `r"C:\Users\Name\Documents\Rec-000001_config.json"` in for `config`.
 
-In summary, to use `analyze_recording`, you need to call it with something like
-this:
+In summary, to use `analyze_recording`, you need to call it with some code that
+looks like this:
 ```py3
 analyze_recording(
     "C:\\Users\\Name\\Documents\\Rec-000001",
@@ -47,9 +47,15 @@ analyze_recording(
 ```
 (Raw string not used here because not all markdown renderers recognize it.)
 
+Now, what exactly does `Rec-000001_config.json` look like?
+
 ## `config`'s Format
 
+Here's the moment you have all been waiting for: a full example of a
+configuration file!
+
 ```json
+// Rec-000001_config.json
 {
     "experimental_setup": {
         "heating_frequency_hertz": 0.1,
@@ -96,9 +102,151 @@ analyze_recording(
 }
 ```
 
+Now, if you are using this library, you probably know that performing the
+Angstrom method requires a few steps. `analyze_region` runs your thermal video
+through a pipeline that is broken up into three stages:
+1. Crop out the region of the video you actually want to analyze.
+2. Use signal processing to extract out temperature amplitude ratios and phase
+   differences.
+3. Fit a heat model to the ratios and differences to compute your final thermal
+   conductivity!
+
+You specify exactly how `analyze_region` performs each of these stages in
+`config`. `config` itself is also split into multiple sections. We will go over
+each section in detail below, but you can bookmark the [documentation for our
+`Config` type definition
+](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/config.html#pyangstrom.config.Config)
+as a quick reference for later.
+
+### Experimental Setup
 
 ```py3
-analyze_recording(
+{
+    'experimental_setup': {
+        'heating_frequency_hertz': 0.1,
+        'meters_per_pixel': 2.5e-05,
+        'material_properties': {
+            'specific_heat_capacity_J__kg_K': 385.0,
+            'density_kg__m3': 8960.0,
+        },
+    },
+}
+```
+
+
+
+### Region Information
+
+```py3
+{
+    'region_information': {
+        'geometry': {
+            'min_x_pixels': 348,
+            'max_x_pixels': 521,
+            'min_y_pixels': 103,
+            'max_y_pixels': 311,
+            'heat_source_x_pixels': 558,
+        },
+        'structure': {
+            'average_out_span': True,
+            'num_deinterleaving_groups': 5,
+        },
+    },
+}
+```
+
+
+
+### Signal Processor
+
+```py3
+{
+    'signal_processor': {
+        'name': 'fft',
+        'apply_filter': False,
+    },
+}
+```
+
+[[Built-in Signal Processors]]
+
+
+
+### Solver
+
+```py3
+{
+    'solver': {
+        'name': 'log_lopez-baeza',
+        'guesses': {
+            'thermal_diffusivity_log10_m2__s': -5,
+            'heat_transfer_coefficient_log10_W__m2_K': -2,
+        },
+        'parameters': {
+            'r_meters': 0.00137,
+            'length_meters': 0.0408,
+        },
+    },
+}
+```
+
+[[Sample Solutions]]
+
+
+
+### Fitter
+
+```py3
+{
+    'fitter': {
+        'name': 'nelder-mead',
+        'parameters': {
+            'properties_to_use': 'phase-amplitude',
+        },
+    },
+}
+```
+
+[[Built-in Fitting Methods]]
+
+
+
+
+## Optional Arguments
+
+<!-- [from most relevant to least (but you should read everything, anyways)] -->
+
+### Return Visualization
+
+
+
+### Recording Cache Path
+
+
+
+### Memory Cache
+
+<!-- [you may see memory cache, but dont use it yet] -->
+
+
+### Debug
+
+`analyze_recording` will normally try to catch exceptions and return whatever
+results it has calculated so far (to save you time from rerunning all your
+analysis), but setting `debug=True` will allow exceptions to bypass
+`analyze_recording`'s error handling and show themselves in full. Though, this
+option is really only helpful for developers.
+
+## A Full Example in Python
+
+<!-- [this is a *different* config] -->
+
+```py3
+import matplotlib.pyplot as plt
+from pyangstrom import analyze_recording
+from pyangstrom.helpers import calc_thermal_conductivity
+
+results, figures = analyze_recording(
     'C:\\Users\\Name\\Documents\\Rec-000002',
     {
         'experimental_setup': {
@@ -136,7 +284,7 @@ analyze_recording(
                         'max_theta_degrees': 90.0,
                         'num_theta': 180,
                     },
-                    ...
+                    ... # NOTE: Remaining geometries left out for brevity
                 ],
                 'structure': {
                     'average_out_span': True,
@@ -168,8 +316,30 @@ analyze_recording(
             },
         },
     },
+    return_visualization=True,
+    recording_cache_path='C:\\Users\\Name\\Documents\\pyangstrom_cache',
 )
+
+for r in results:
+    k = calc_thermal_conductivity(
+        10**r.unknowns_solutions['thermal_diffusivity_log10_m2__s'],
+        specific_heat_capacity_J__kg_K=385.0,
+        density_kg__m3=8960.0,
+    )
+    h = 10**r.unknowns_solutions['convective_heat_transfer_coefficient_log10_W__m2_K']
+    print(
+        f'conductivity {k} m^2/s\n'
+        f'coefficient {h} W/m^2K'
+    )
+
+plt.show()
 ```
+
+<!-- TODO
+maybe explain pyangstrom.helpers and matplotlib
+also explain how analyze_recording will catch exceptions and try to give its current results
+ -->
+
 
 
 
