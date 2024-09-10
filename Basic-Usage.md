@@ -1,3 +1,5 @@
+# All About `analyze_recording`
+
 To start getting results, all you need to know is PyAngstrom's
 [`analyze_recording`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/pipeline.html#analyze_recording)!
 You can import it like so
