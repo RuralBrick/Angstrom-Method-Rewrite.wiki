@@ -168,7 +168,7 @@ as a quick reference for later.
 }
 ```
 
-[[Built-in Signal Processors]]
+[Built-in Signal Processors](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Signal-Processors)
 
 
 
@@ -207,7 +207,7 @@ as a quick reference for later.
 }
 ```
 
-[[Built-in Fitting Methods]]
+[Built-in Fitting Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
 
 
 
