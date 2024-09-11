@@ -118,9 +118,14 @@ You specify exactly how `analyze_region` performs each of these stages in
 each section in detail below, but you can bookmark the [documentation for our
 `Config` type definition
 ](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/config.html#pyangstrom.config.Config)
-as a quick reference for later.
+as a quick reference for later. (Each section features snippets of
+`Rec-000001_config.json` but rewritten in Python, as that is the main focus of
+this wiki. They look similar, but watch out for the differences!)
 
 ### Experimental Setup
+
+This section contains information that is often used throughout the entire
+pipeline.
 
 ```py3
 {
@@ -135,9 +140,15 @@ as a quick reference for later.
 }
 ```
 
-
+The one entry that is not so self-explanatory is `'meters_per_pixel'`. It refers
+to the real-world width, in meters, that one pixel of your video covers on the
+material sample. In other words, it links the resolution of your video to the
+physical size of what you are filming.
 
 ### Region Information
+
+In this section, you specify the region or regions you want to crop out of the
+video.
 
 ```py3
 {
@@ -157,7 +168,17 @@ as a quick reference for later.
 }
 ```
 
+There are several formats you can use. This snippet specifies a single rectangular region
+<!--
+* describe snippet
+* link to formats
+* break down potentially confusing keys
+ -->
+<!-- condense, aggregate, and smooth out -->
 
+<!-- Maybe explain num_X -->
+
+https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionStructure
 
 ### Signal Processor
 
