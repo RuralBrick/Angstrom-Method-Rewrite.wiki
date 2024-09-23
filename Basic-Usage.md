@@ -172,6 +172,7 @@ There are several formats you can use. This snippet specifies a single rectangul
 <!--
 * describe snippet
 * link to formats
+  - maybe explain nested use
 * break down potentially confusing keys
  -->
 <!-- condense, aggregate, and smooth out -->
@@ -181,6 +182,9 @@ There are several formats you can use. This snippet specifies a single rectangul
 https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionStructure
 
 ### Signal Processor
+
+In this section, you specify exactly how you want to extract amplitude ratios
+and phase differences from the temperatures you have cropped out.
 
 ```py3
 {
@@ -193,9 +197,18 @@ https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#p
 
 [Built-in Signal Processors](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Signal-Processors)
 
+<!--
+* get amp ratios, phase differences
+* three built-in options
+* filter
+ -->
 
 
 ### Solver
+
+In this section, you specify your heat model and provide any additional
+information it would need to be fit to your amplitude ratios and phase
+differences.
 
 ```py3
 {
@@ -215,9 +228,14 @@ https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#p
 
 [[Sample Solutions]]
 
+<!--
 
+ -->
 
 ### Fitter
+
+In this section, you specify exactly how you want to fit your heat model to your
+amplitude ratios and phase differences.
 
 ```py3
 {
@@ -232,12 +250,19 @@ https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#p
 
 [Built-in Fitting Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
 
+<!--
 
+ -->
 
 
 ## Optional Arguments
 
-<!-- [from most relevant to least (but you should read everything, anyways)] -->
+<!-- TODO: Replace -->
+[rec file and config may provide all you need but] `analyze_recording` features
+a few more parameters that may make it more convenient or helpful to use. They
+are listed below in order of what may be more relevant to use to what is
+probably less relevant to most, but it is worth reading about and being aware of
+all of them anyways.
 
 ### Return Visualization
 
@@ -262,7 +287,12 @@ option is really only helpful for developers.
 
 ## A Full Example in Python
 
-<!-- [this is a *different* config] -->
+Now that you are fully acquainted with `analyze_recording`, here's a script that
+you can almost basically copy into Python and run as is! Keep in mind that this
+uses a *different* `config` than what was used in [[config's
+Format|Basic-Usage#configs-format]] to show off more variations of each section
+and that it cannot be literally run as is without a folder with data and before
+removing the one commented line.
 
 ```py3
 import matplotlib.pyplot as plt
