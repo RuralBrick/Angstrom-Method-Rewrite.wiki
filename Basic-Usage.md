@@ -168,7 +168,11 @@ video.
 }
 ```
 
-There are several formats you can use. This snippet specifies a single rectangular region
+There are several formats you can use. This snippet specifies a single
+rectangular region, heated by a line-source from the positive x-direction, that
+will have its temperatures averaged along the y-axis and then split up again
+into 5 groups, where each point of temperature is 5 pixels apart from the next
+point in its group.
 <!--
 * describe snippet
 * link to formats
@@ -194,6 +198,11 @@ and phase differences from the temperatures you have cropped out.
     },
 }
 ```
+
+This snippet tells `analyze_region` to [use a fast fourier
+transform](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Signal-Processors#fast-fourier-transform-processing)
+to process the temperature data stream and to not apply any filter
+preprocessing.
 
 [Built-in Signal Processors](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Signal-Processors)
 
@@ -226,6 +235,8 @@ differences.
 }
 ```
 
+This snippet tells `analyze_region` to
+
 [[Sample Solutions]]
 
 <!--
@@ -247,6 +258,10 @@ amplitude ratios and phase differences.
     },
 }
 ```
+
+This snippet tells `analyze_region` to
+
+[use the Nelder-Mead method to minimize squared error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead)
 
 [Built-in Fitting Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
 
