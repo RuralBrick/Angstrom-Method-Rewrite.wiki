@@ -1,7 +1,7 @@
 # All About `analyze_recording`
 
 To start getting results, all you need to know is PyAngstrom's
-[`analyze_recording`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/pipeline.html#analyze_recording)!
+[`analyze_recording`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/pipeline.html#pyangstrom.pipeline.analyze_recording)!
 You can import it like so
 ```py3
 from pyangstrom import analyze_recording
@@ -422,5 +422,7 @@ also explain how analyze_recording will catch exceptions and try to give its cur
 * Explain caching/pipeline options
     * Also explain what Parameters and Other Parameters mean
  -->
+
+[[Advanced Usage]]
 
 *W.I.P.: Documentation to be continued...*
