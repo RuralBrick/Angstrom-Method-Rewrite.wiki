@@ -91,7 +91,7 @@ be found [[here|Basic Usage#a-full-example-in-python]].
 ## Optional Arguments
 
 `hu_batch_process` can be run as is using only the parameters described above,
-but it also ports over `analyze_recording`'s "convenience parameters".
+but it also ports over `analyze_recording`'s "convenience parameters."
 Instructions and examples on how to use them can be found under the [Optional
 Arguments header of the Basic Usage
 page](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#optional-arguments).
