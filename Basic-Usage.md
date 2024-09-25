@@ -40,14 +40,15 @@ located in folder `C:\Users\Name\Documents`, you would pass
 `r"C:\Users\Name\Documents\Rec-000001_config.json"` in for `config`.
 
 In summary, to use `analyze_recording`, you need to call it with some code that
-looks like this:
+looks like this (raw string not used here because not all markdown renderers
+recognize it):
 ```py3
 analyze_recording(
     "C:\\Users\\Name\\Documents\\Rec-000001",
     "C:\\Users\\Name\\Documents\\Rec-000001_config.json",
 )
 ```
-(Raw string not used here because not all markdown renderers recognize it.)
+It will return different values depending on exactly how you have configured it.
 
 Now, what exactly does `Rec-000001_config.json` look like?
 
@@ -304,10 +305,10 @@ option is really only helpful for developers.
 
 Now that you are fully acquainted with `analyze_recording`, here's a script that
 you can almost basically copy into Python and run as is! Keep in mind that this
-uses a *different* `config` than what was used in [[config's
-Format|Basic-Usage#configs-format]] to show off more variations of each section
-and that it cannot be literally run as is without a folder with data and before
-removing the one commented line.
+uses a *different* `config` than what was used in [`config`'s
+Format](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#configs-format)
+to show off more variations of each section and that it cannot be literally run
+as is without a folder with data and before removing the one commented line.
 
 ```py3
 import matplotlib.pyplot as plt
