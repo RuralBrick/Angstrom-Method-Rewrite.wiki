@@ -108,7 +108,7 @@ directory in addition to doing its normal data processing. After doing a run
 using this option, you can switch over to using `analyze_recording` with the
 freshly generated JSON file.
 
-## Postscript
+# Postscript
 
 As the `Config Directory Path` section may lead you to believe, this library was
 also written to make it as easy as possible to completely transfer over from
