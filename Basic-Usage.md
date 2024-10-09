@@ -17,7 +17,7 @@ description. We apologize for the inconvenience of this requesting system, as we
 do not have the resources to revamp it yet.)
 
 The thermal video and configuration file are respectively passed into
-`analyze_recording` as a path `recording_path` and as either a dict or another
+`analyze_recording` as a path `recording_path` and as either a `dict` or another
 path `config`.
 
 For example, if you had a directory `Rec-000001` with CSV temperature files in
@@ -33,7 +33,7 @@ you would pass in `r"C:\Users\Name\Documents\Rec-000001\"` for `recording_path`.
 (Confused about the "r" before the quotes? Read this:
 [https://realpython.com/python-raw-strings/](https://realpython.com/python-raw-strings/).)
 
-Next, you pass in a specifically formatted dict (we will go over the exact
+Next, you pass in a specifically formatted `dict` (we will go over the exact
 format below) or the path to a JSON file with the same information into
 `config`. For example, if you had a configuration file `Rec-000001_config.json`
 located in folder `C:\Users\Name\Documents`, you would pass
@@ -141,10 +141,12 @@ pipeline.
 }
 ```
 
-The one entry that is not so self-explanatory is `'meters_per_pixel'`. It refers
-to the real-world width, in meters, that one pixel of your video covers on the
-material sample. In other words, it links the resolution of your video to the
-physical size of what you are filming.
+Its fields are described in the [`ExperimentalSetup`
+documentation](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/exp_setup.html#pyangstrom.exp_setup.ExperimentalSetup),
+but `'meters_per_pixel'` may need more explanation. It refers to the real-world
+width, in meters, that one pixel of your video covers on the material sample. In
+other words, it links the resolution of your video to the physical size of what
+you are filming.
 
 ### Region Information
 
@@ -174,17 +176,36 @@ rectangular region, heated by a line-source from the positive x-direction, that
 will have its temperatures averaged along the y-axis and then split up again
 into 5 groups, where each point of temperature is 5 pixels apart from the next
 point in its group.
-<!--
-* describe snippet
-* link to formats
-  - maybe explain nested use
-* break down potentially confusing keys
- -->
-<!-- condense, aggregate, and smooth out -->
 
-<!-- Maybe explain num_X -->
+The `Config` documentation somewhat lists all the formats you can use, but the
+first thing to take note of is that in `'region_information'`, you can tell
+`analyze_region` to extract either one region (such as a rectangular cutout) or
+multiple regions (such as different sectors of an annulus). You specify just one
+region by assigning to `'region_information'` a `dict` in the format of
+[`RegionConfig`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionConfig),
+which is what the above snippet does. You can specify multiple regions by using
+the
+[`RegionBatchConfig`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionBatchConfig)
+format or assigning to `'region_information'` a `list` of `dict`s, which can
+either be in `RegionConfig` or `RegionBatchConfig` format.
 
-https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionStructure
+Next, `RegionConfig` and `RegionBatchConfig` both have a field in which you put
+geometry (`geometry` and `geometries`, repsectively). Geometry can either be
+rectangular
+([`CartesianGeometry`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.CartesianGeometry))
+or circular
+([`PolarGeometry`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.PolarGeometry)).
+You assign `geometry` a `dict` in one of these formats and you assign
+`geometries` a `list` of `dict`s in these formats. Both region config variants
+also have a `structure` field, which gives you a handful of options to
+manipulate and reorganize your temperatures to be easier to use, all listed
+under the [`RegionStructure`
+documentation](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionStructure).
+
+As a word of caution, your results may come out with different groupings in
+terms of how nested they are in lists or their array dimensions depending on the
+splitting and aggregation options you use, so you may have to do some inspection
+to see exactly how your results are formatted.
 
 ### Signal Processor
 
