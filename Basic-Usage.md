@@ -203,9 +203,9 @@ under the [`RegionStructure`
 documentation](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.RegionStructure).
 
 As a word of caution, your results may come out with different groupings in
-terms of how nested they are in lists or their array dimensions depending on the
+terms of their array dimensions or how they are nested in lists depending on the
 splitting and aggregation options you use, so you may have to do some inspection
-to see exactly how your results are formatted.
+to see exactly how your results are structured.
 
 ### Signal Processor
 
@@ -226,14 +226,12 @@ transform](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%8
 to process the temperature data stream and to not apply any filter
 preprocessing.
 
-[Built-in Signal Processors](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Signal-Processors)
-
-<!--
-* get amp ratios, phase differences
-* three built-in options
-* filter
- -->
-
+You can use one of the built-in signal processors by finding it in the [wiki
+reference
+page](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Signal-Processors)
+and assigning the corresponding string to `'name'`. You can also find more
+details about the other fields in the [`SignalProcessorInformation`
+documentation](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/signal.html#pyangstrom.signal.SignalProcessorInformation).
 
 ### Solver
 
