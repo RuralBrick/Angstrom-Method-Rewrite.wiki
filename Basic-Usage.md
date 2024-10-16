@@ -116,7 +116,7 @@ through a pipeline that is broken up into three stages:
 
 You specify exactly how `analyze_region` performs each of these stages in
 `config`. `config` itself is also split into multiple sections. We will go over
-each section in detail below, but you can bookmark the [documentation for our
+each section in detail below, but you can bookmark the [documentation for the
 `Config` type definition
 ](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/config.html#pyangstrom.config.Config)
 as a quick reference for later. (Each section features snippets of
@@ -257,7 +257,8 @@ differences.
 
 This snippet tells `analyze_region` to
 
-[[Sample Solutions]]
+Similar to using built-in signal processors, you can find a model on the
+[[Sample Solutions]] page and then enter its `'name'` into this section.
 
 <!--
 
@@ -281,9 +282,16 @@ amplitude ratios and phase differences.
 
 This snippet tells `analyze_region` to
 
-[use the Nelder-Mead method to minimize squared error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead)
+Following the pattern established in [Signal
+Processor](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#signal-processor)
+and
+[Solver](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#solver),
+you can once again find one of the [Built-in Fitting
+Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
+and copy over its `'name'`.
 
-[Built-in Fitting Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
+
+[use the Nelder-Mead method to minimize squared error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead)
 
 <!--
 
