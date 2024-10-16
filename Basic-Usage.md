@@ -255,14 +255,10 @@ differences.
 }
 ```
 
-This snippet tells `analyze_region` to
+This snippet tells `analyze_region` to [use a model in which heat propagates linearly across a sample measured in Cartesian coordinates and only allows the log of the unknowns to be varied in fitting](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Sample-Solutions#log-variant). This model also requires constants `r` and `length` to be specified for you to use it.
 
 Similar to using built-in signal processors, you can find a model on the
-[[Sample Solutions]] page and then enter its `'name'` into this section.
-
-<!--
-
- -->
+[[Sample Solutions]] page and then enter its `'name'` into this section. Each model takes in initial `'guesses'` for each of the unknowns that need to be solved for, as well as constant `'parameters'` needed to initialize the model, both of which are described under that model's wiki section.
 
 ### Fitter
 
@@ -281,6 +277,7 @@ amplitude ratios and phase differences.
 ```
 
 This snippet tells `analyze_region` to
+[use the Nelder-Mead method to minimize squared error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead). This built-in fitting method also gives the option to choose which signal properties to use to calculate the error. This snippet chooses to use both amplitude ratios and phase differences.
 
 Following the pattern established in [Signal
 Processor](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#signal-processor)
@@ -288,15 +285,7 @@ and
 [Solver](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#solver),
 you can once again find one of the [Built-in Fitting
 Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
-and copy over its `'name'`.
-
-
-[use the Nelder-Mead method to minimize squared error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead)
-
-<!--
-
- -->
-
+and copy over its `'name'`. Some may have `'parameters'` that change how they work. You can see what they are and whether they are required or optional on the wiki page.
 
 ## Optional Arguments
 
