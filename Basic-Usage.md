@@ -89,7 +89,7 @@ configuration file!
         "name": "log_lopez-baeza",
         "guesses": {
             "thermal_diffusivity_log10_m2__s": -5,
-            "heat_transfer_coefficient_log10_W__m2_K": -2
+            "convective_heat_transfer_coefficient_log10_W__m2_K": -2
         },
         "parameters": {
             "r_meters": 0.00137,
@@ -245,7 +245,7 @@ differences.
         'name': 'log_lopez-baeza',
         'guesses': {
             'thermal_diffusivity_log10_m2__s': -5,
-            'heat_transfer_coefficient_log10_W__m2_K': -2,
+            'convective_heat_transfer_coefficient_log10_W__m2_K': -2,
         },
         'parameters': {
             'r_meters': 0.00137,
@@ -255,10 +255,18 @@ differences.
 }
 ```
 
-This snippet tells `analyze_region` to [use a model in which heat propagates linearly across a sample measured in Cartesian coordinates and only allows the log of the unknowns to be varied in fitting](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Sample-Solutions#log-variant). This model also requires constants `r` and `length` to be specified for you to use it.
+This snippet tells `analyze_region` to [use a model in which heat propagates
+linearly across a sample measured in Cartesian coordinates and only allows the
+log of the unknowns to be varied in
+fitting](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Sample-Solutions#log-variant).
+This model also requires constants `r` and `length` to be specified for you to
+use it.
 
 Similar to using built-in signal processors, you can find a model on the
-[[Sample Solutions]] page and then enter its `'name'` into this section. Each model takes in initial `'guesses'` for each of the unknowns that need to be solved for, as well as constant `'parameters'` needed to initialize the model, both of which are described under that model's wiki section.
+[[Sample Solutions]] page and then enter its `'name'` into this section. Each
+model takes in initial `'guesses'` for each of the unknowns that need to be
+solved for, as well as constant `'parameters'` needed to initialize the model,
+both of which are described under that model's wiki section.
 
 ### Fitter
 
@@ -276,8 +284,12 @@ amplitude ratios and phase differences.
 }
 ```
 
-This snippet tells `analyze_region` to
-[use the Nelder-Mead method to minimize squared error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead). This built-in fitting method also gives the option to choose which signal properties to use to calculate the error. This snippet chooses to use both amplitude ratios and phase differences.
+This snippet tells `analyze_region` to [use the Nelder-Mead method to minimize
+squared
+error](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods#nelder-mead).
+This built-in fitting method also gives the option to choose which signal
+properties to use to calculate the error. This snippet chooses to use both
+amplitude ratios and phase differences.
 
 Following the pattern established in [Signal
 Processor](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#signal-processor)
@@ -285,29 +297,47 @@ and
 [Solver](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#solver),
 you can once again find one of the [Built-in Fitting
 Methods](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Built%E2%80%90in-Fitting-Methods)
-and copy over its `'name'`. Some may have `'parameters'` that change how they work. You can see what they are and whether they are required or optional on the wiki page.
+and copy over its `'name'`. Some may have `'parameters'` that change how they
+work. You can see what they are and whether they are required or optional on the
+wiki page.
 
 ## Optional Arguments
 
-<!-- TODO: Replace -->
-[rec file and config may provide all you need but] `analyze_recording` features
-a few more parameters that may make it more convenient or helpful to use. They
-are listed below in order of what may be more relevant to use to what is
+Knowing how to set `recording_path` and `config` already allows you to make full
+use of `analyze_recording`'s analysis capabilities, but `analyze_recording` also
+sports a few more parameters that may make it more convenient or helpful to use.
+They are listed below in order of what may be more relevant to use to what is
 probably less relevant to most, but it is worth reading about and being aware of
 all of them anyways.
 
 ### Return Visualization
 
-
+`analyze_recording` returns the final results of its processing as just numbers.
+If you set `return_visualization=True`, however, each result object will be
+paired with a graphic that tries to visualize it with intuitive and detailed
+graphs. You can see how to use these graphics in our [full example in
+Python](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/pipeline.html#pyangstrom.pipeline.analyze_recording).
 
 ### Recording Cache Path
 
-
+Directly loading FLIR cameras' CSV files for each run of `analyze_recording` can
+be time consuming. To address this, `analyze_recording` has a feature to save
+this thermal camera data into a more efficient file format that takes only a
+fraction of the time to load. To use this feature, set `recording_cache_path` to
+a directory in which you would like to save these new files. `analyze_recording`
+will save to this directory when processing a recording the first time, and it
+will try to find the cache file in this directory for every subsequent run.
 
 ### Memory Cache
 
-<!-- [you may see memory cache, but dont use it yet] -->
+*As of this repository's latest version, this feature has not been implemented
+yet.*
 
+<!-- Similar to how you can save result objects on your Disk with [Recording Cache
+Path](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#recording-cache-path),
+result objects can also be saved in RAM to speed up subsequent runs with similar
+`config`s. -->
+<!--TODO: Continue this section-->
 
 ### Debug
 
@@ -320,11 +350,11 @@ option is really only helpful for developers.
 ## A Full Example in Python
 
 Now that you are fully acquainted with `analyze_recording`, here's a script that
-you can almost basically copy into Python and run as is! Keep in mind that this
-uses a *different* `config` than what was used in [`config`'s
-Format](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#configs-format)
-to show off more variations of each section and that it cannot be literally run
-as is without a folder with data and before removing the one commented line.
+you can almost basically copy into Python and run as is! (You would still need
+to have a folder with data and remove the one commented line.) Keep in mind that
+this uses a *different* `config` than what is shown in [`config`'s
+Format](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#configs-format),
+so you can see variations of each section.
 
 ```py3
 import matplotlib.pyplot as plt
