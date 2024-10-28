@@ -477,7 +477,9 @@ value and using them to calculate final numbers that are more understandable.
 Here,
 [`calc_thermal_conductivity`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/helpers.html#pyangstrom.helpers.calc_thermal_conductivity)
 is also used, one of the functions provided by `pyangstrom` for convenience,
-which can be imported from the `pyangstrom.helpers` module.
+which can be imported from the `pyangstrom.helpers` module. Lastly, the examples
+calls `plt.show()`, which tells Matplotlib to actually show the new
+visualizations.
 
 And with that, we have gotten through all of Basic Usage! It may have seemed
 like a lot, but I have no doubt you will eventually come around to needing even
