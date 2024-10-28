@@ -19,6 +19,7 @@ debugging, or just figuring out how things work under the hood.
 
 ## Breaking Down the Pipeline
 
+<!-- TODO: Explain different result object types -->
 
 
 ## Under the Hood of the Visualizations
