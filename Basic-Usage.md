@@ -477,7 +477,7 @@ value and using them to calculate final numbers that are more understandable.
 Here,
 [`calc_thermal_conductivity`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/helpers.html#pyangstrom.helpers.calc_thermal_conductivity)
 is also used, one of the functions provided by `pyangstrom` for convenience,
-which can be imported from the `pyangstrom.helpers` module. Lastly, the examples
+which can be imported from the `pyangstrom.helpers` module. Lastly, the example
 calls `plt.show()`, which tells Matplotlib to actually show the new
 visualizations.
 
