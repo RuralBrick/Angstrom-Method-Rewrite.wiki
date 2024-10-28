@@ -190,7 +190,7 @@ format or assigning to `'region_information'` a `list` of `dict`s, which can
 either be in `RegionConfig` or `RegionBatchConfig` format.
 
 Next, `RegionConfig` and `RegionBatchConfig` both have a field in which you put
-geometry (`geometry` and `geometries`, repsectively). Geometry can either be
+geometry (`geometry` and `geometries`, respectively). Geometry can either be
 rectangular
 ([`CartesianGeometry`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/transform.html#pyangstrom.transform.CartesianGeometry))
 or circular
@@ -320,13 +320,14 @@ Python](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/pipeline
 
 ### Recording Cache Path
 
-Directly loading FLIR cameras' CSV files for each run of `analyze_recording` can
-be time consuming. To address this, `analyze_recording` has a feature to save
-this thermal camera data into a more efficient file format that takes only a
-fraction of the time to load. To use this feature, set `recording_cache_path` to
-a directory in which you would like to save these new files. `analyze_recording`
-will save to this directory when processing a recording the first time, and it
-will try to find the cache file in this directory for every subsequent run.
+Directly loading the FLIR camera's CSV files for each run of `analyze_recording`
+can be time consuming. To address this, `analyze_recording` has a feature to
+save this thermal camera data into a more efficient file format that takes only
+a fraction of the time to load. To use this feature, set `recording_cache_path`
+to a directory in which you would like to save these new files.
+`analyze_recording` will save to this directory when processing a recording the
+first time, and it will try to find the cache file in this directory for every
+subsequent run.
 
 ### Memory Cache
 
@@ -450,26 +451,38 @@ for r in results:
 plt.show()
 ```
 
-<!-- TODO
-maybe explain pyangstrom.helpers and matplotlib
-also explain how analyze_recording will catch exceptions and try to give its current results
- -->
+Take note of how this example passes `config` in directly as a `dict` instead
+and how `'region_information'` uses the `list[RegionBatchConfig]` format
+(though, with only one `RegionBatchConfig` in the `list`). It also uses the
+`'log_kil'` heat model, which needs different parameters than
+`'log_lopez-baeza'`.
 
+This example also includes optional arguments. We are specifying a directory in
+which to save thermal video cache files with `recording_cache_path`. And
+`return_visualization` causes `analyze_recording` to not only return its normal
+results but to generate visualizations using
+[Matplotlib](https://matplotlib.org/) and pair them up with the results in a
+`tuple`. (The actual visualization objects are `list`s of
+[`Figure`](https://matplotlib.org/stable/api/figure_api.html)s, arranged in the
+same way as the `list`s of result objects.)
 
+If `analyze_recording` finishes running successfully, `results` should be a
+`list` of
+[`FittingResult`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/fit.html#pyangstrom.fit.FittingResult)s
+(More result object types are explained in the [[Advanced Usage]] guide).
+`FittingResult`s have an attribute `unknowns_solutions`, a `dict` with the same
+fields as `'solver'`'s `'guesses'`, but with values that have been computed from
+the actual data. The example loops over each `FittingResult`, pulling out each
+value and using them to calculate final numbers that are more understandable.
+Here,
+[`calc_thermal_conductivity`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/helpers.html#pyangstrom.helpers.calc_thermal_conductivity)
+is also used, one of the functions provided by `pyangstrom` for convenience,
+which can be imported from the `pyangstrom.helpers` module.
 
-
-<!-- TODO
-* Directory structure (?)
-    * E.g.
-* Config variations
-* Maybe explain each section
-    * e.g.
-    * Explain stopping/break points
-* Maybe describe sample solutions
-* Explain caching/pipeline options
-    * Also explain what Parameters and Other Parameters mean
- -->
-
-[[Advanced Usage]]
-
-*W.I.P.: Documentation to be continued...*
+And with that, we have gotten through all of Basic Usage! It may have seemed
+like a lot, but I have no doubt you will eventually come around to needing even
+more functionality. When that time arrives, please read on with the [Advanced
+Usage](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Advanced-Usage)
+guide, where there are juicy details about how to customize PyAngstrom, how it
+works under the hood, and other "hidden" features not mentioned here. May your
+thermal analysis experiments run smoothly and advance knowledge for all!
