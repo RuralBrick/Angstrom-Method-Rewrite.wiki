@@ -81,12 +81,12 @@ hu_batch_process(
 )
 ```
 
-`hu_batch_process` uses the function
+`hu_batch_process` processes the experimental conditions CSV one row at a time
+using the function
 [`analyze_recording`](https://ruralbrick.github.io/Angstrom-Method-Rewrite/pyangstrom/pipeline.html#pyangstrom.pipeline.analyze_recording)
-under the hood to do the actual thermal analysis processing, so it will return
-the same values that `analyze_recording` returns but grouped by recording name in a
-`dict`. An example of how to interpret `analyze_recording`'s return values can
-be found [[here|Basic Usage#a-full-example-in-python]].
+under the hood. It then returns the results of calling `analyze_recording` on
+each row in a `list`. An example of how to interpret `analyze_recording`'s
+return values can be found [[here|Basic Usage#a-full-example-in-python]].
 
 ## Optional Arguments
 
