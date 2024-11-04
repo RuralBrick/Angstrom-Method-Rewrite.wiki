@@ -16,7 +16,7 @@ page](https://github.com/RuralBrick/Angstrom-Method-Rewrite/wiki/Basic-Usage#sol
 
 ### Governing Equations
 
-![1D heat conduction equation accounting convective heat transfer](https://latex.codecogs.com/svg.image?\inline&space;\frac{1}{\alpha}\frac{\partial&space;T}{\partial&space;t}&plus;m^2T=\frac{\partial^2&space;T}{\partial&space;x^2},m=\frac{hP}{kA_C})
+![1D heat conduction equation accounting convective heat transfer](https://latex.codecogs.com/svg.image?\inline&space;\frac{1}{\alpha}\frac{\partial&space;T}{\partial&space;t}&plus;m^2T=\frac{\partial^2&space;T}{\partial&space;x^2},m^2=\frac{hP}{kA_C})
 
 ![no heat flux at far boundary](https://latex.codecogs.com/svg.image?\inline&space;\left.\frac{\delta&space;T}{\delta&space;x}\right|_{x=l}=0)
 
